@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>XGarage — Adres i dojazd</title>
+  <meta name="theme-color" content="#050814" />
+  <style>
+    :root {
+      --bg:#050814;
+      --bg-soft:#0b101c;
+      --card:#0f1624;
+      --muted:#9aa3b2;
+      --text:#f5f7fa;
+      --accent:#1c69d4;
+      --accent-2:#009bd9;
+      --border:#1f2837;
+      --radius:18px;
+      --shadow:0 14px 40px rgba(0,0,0,.45);
+      --transition-fast:.25s ease;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Helvetica,Arial,sans-serif;
+      background:
+        radial-gradient(900px 600px at 0% 0%, rgba(28,105,212,0.16), transparent),
+        radial-gradient(1000px 700px at 100% 0%, rgba(0,155,217,0.10), transparent),
+        var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      opacity:0;
+      transform:translateY(6px);
+      transition:opacity .35s ease, transform .35s ease;
+    }
+    body.page-loaded{
+      opacity:1;
+      transform:translateY(0);
+    }
+    body.page-exit{
+      opacity:0;
+      transform:translateY(10px);
+    }
+
+    .container{max-width:900px;margin:40px auto;padding:0 18px}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+      gap:16px;margin-bottom:24px;
+    }
+
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:44px;height:44px;border-radius:50%;
+      background:
+        radial-gradient(circle at 30% 30%, #ffffff 0, #d7e4ff 18%, transparent 40%),
+        conic-gradient(from 0deg, #1c69d4, #009bd9, #1c69d4);
+      box-shadow:var(--shadow);
+      position:relative;
+    }
+    .logo::after{
+      content:"BMW";
+      position:absolute;inset:11px;border-radius:50%;border:2px solid #050814;
+      display:flex;align-items:center;justify-content:center;
+      font-size:9px;letter-spacing:1px;background:rgba(5,8,20,0.9);color:#f5f7fa;
+    }
+
+    .brand h1{
+      margin:0;font-size:20px;font-weight:600;letter-spacing:0.02em;
+    }
+    .brand span{color:var(--muted);font-size:13px;margin-top:2px;display:block;}
+
+    nav{
+      display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+    }
+
+    nav a{
+      color:var(--accent);
+      font-size:13px;
+      padding:7px 12px;
+      border-radius:999px;
+      border:1px solid rgba(28,105,212,0.35);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      transition:all var(--transition-fast);
+    }
+
+    nav a:hover{
+      background:rgba(28,105,212,0.12);
+      box-shadow:0 4px 14px rgba(0,0,0,0.5);
+      transform:translateY(-1px);
+    }
+
+    nav a:focus-visible,
+    a:focus-visible{
+      outline:2px solid var(--accent-2);
+      outline-offset:3px;
+    }
+
+    .card{
+      background:linear-gradient(180deg,rgba(255,255,255,.02),transparent 70%), var(--card);
+      border-radius:var(--radius);
+      border:1px solid var(--border);
+      padding:20px 18px 18px;
+      box-shadow:var(--shadow);
+    }
+
+    .card h2{
+      margin:0 0 10px;
+      font-size:19px;
+      font-weight:500;
+    }
+
+    .info p{
+      margin:6px 0;
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    .info strong{
+      color:var(--text);
+      font-weight:500;
+    }
+
+    .info a{
+      color:var(--accent-2);
+      text-decoration:none;
+    }
+    .info a:hover{filter:brightness(1.12);}
+
+    iframe{
+      width:100%;
+      height:300px;
+      border:0;
+      border-radius:var(--radius);
+      margin-top:14px;
+    }
+
+    footer{
+      margin-top:22px;
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+    }
+    footer a{
+      color:var(--accent-2);
+      text-decoration:none;
+    }
+    footer a:hover{filter:brightness(1.12);}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>BMW Elektromechanika <span style="color:var(--accent)">XGarage</span></h1>
+          <span>Czechowice-Dziedzice • Specjalizacja BMW</span>
+        </div>
+      </div>
+      <nav>
+        <a href="index2.html" data-nav>🏠 Strona główna</a>
+        <a href="location.html" data-nav>📍 Adres</a>
+        <a href="tel:+48780150508">📞 Zadzwoń</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <h2>Jak nas znaleźć</h2>
+      <div class="info">
+        <p><strong>Adres:</strong> Czechowice-Dziedzice, ul. Gałczyńskiego 5</p>
+        <p><strong>Telefon:</strong> <a href="tel:+48780150508">+48 780 150 508</a></p>
+        <p><strong>Godziny otwarcia:</strong> Poniedziałek – Piątek: 9:00 – 17:00</p>
+        <p><strong>Nawigacja:</strong>
+          <a href="https://www.google.com/maps?q=Czechowice-Dziedzice,+Ga%C5%82czy%C5%84skiego+5" target="_blank" rel="noopener">
+            Otwórz w Google Maps
+          </a>
+        </p>
+      </div>
+
+      <iframe
+        src="https://www.google.com/maps?q=Czechowice-Dziedzice+Ga%C5%82czy%C5%84skiego+5&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </section>
+
+    <footer>
+      © 2025 BMW Elektromechanika XGarage. <a href="index2.html" data-nav>Strona główna</a>
+    </footer>
+  </div>
+
+  <script>
+    window.addEventListener("load", () => {
+      document.body.classList.add("page-loaded");
+    });
+
+    document.querySelectorAll("a[data-nav]").forEach(link => {
+      link.addEventListener("click", function(e){
+        const url = this.getAttribute("href");
+        if(!url || url.startsWith("http") || url.startsWith("tel:") || this.target==="_blank") return;
+        e.preventDefault();
+        document.body.classList.add("page-exit");
+        setTimeout(()=>{ window.location.href = url; }, 250);
+      });
+    });
+  </script>
+</body>
+</html>
